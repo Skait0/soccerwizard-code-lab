@@ -1,0 +1,62 @@
+/* The site's dark tokens (Skypredict public/index.html) and bookie wordmarks (lib/pages.js). */
+:root {
+  --bg: #0D0D0F; --card: #161619; --card-2: #1E1E22; --line: #2A2A30;
+  --text: #F2F1F0; --soft: #A3A0A6; --faint: #87848B; --accent: #F2B84B; --red: #E63946; --green: #4FE39E;
+  --disp: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  --b9-red: #D42127; --b9-green: #14B151; --bk-gold: #FFC400; --bw-lime: #9CE800; --xb-hi: #14A0FF; --tb-r: #F04C44; --tb-t: #2DA6B1;
+  --pp-hi: #808AFF; --mp-hi: #FFCA27; --btk-hi: #FED800; --spk-hi: #8C9CF0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+main { max-width: 560px; margin: 0 auto; padding: 24px 16px 40px; }
+h1 { margin: 0; font: 800 40px/.95 var(--disp); text-transform: uppercase; letter-spacing: .005em; color: var(--accent); }
+.lede { margin: 10px 0 0; font-size: 15px; color: var(--soft); max-width: 46ch; }
+.demo { display: inline-block; margin: 12px 0 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--faint); }
+
+.step { display: flex; align-items: center; gap: 8px; margin: 26px 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); }
+.step span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--card-2); color: var(--text); font-size: 11px; letter-spacing: 0; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tk { display: grid; gap: 2px; justify-items: start; align-content: start; min-width: 0; padding: 11px 10px; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.tk b { font: 800 clamp(14px, 4.2vw, 22px)/1 var(--disp); letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk small { font-size: 12px; font-weight: 600; color: var(--faint); }
+.tk[aria-checked=true] { border-color: var(--accent); background: rgba(242,184,75,.08); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 38px; padding: 0 13px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; font-size: 14px; font-weight: 800; }
+.chip[aria-checked=true] { border-color: var(--accent); background: rgba(242,184,75,.12); }
+@media (hover: hover) { .tk:hover, .chip:hover { border-color: var(--faint); } .tk[aria-checked=true]:hover, .chip[aria-checked=true]:hover { border-color: var(--accent); } }
+@media (prefers-reduced-motion: no-preference) { .tk, .chip { transition: border-color .15s, background-color .15s; } }
+
+.card { margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sum { display: flex; align-items: center; gap: 12px; padding: 14px 12px 12px; border-bottom: 1px solid var(--line); }
+.sum > b { font: 800 34px/.9 var(--disp); color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sum > span { font-size: 13px; font-weight: 700; color: var(--soft); }
+.sum em { display: block; font-style: normal; font-size: 12px; color: var(--faint); margin-top: 2px; }
+.legs { list-style: none; margin: 0; padding: 0; }
+.legs li { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 8px; padding: 9px 12px; }
+.legs li + li { border-top: 1px solid var(--line); }
+.ko { font-size: 12px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.legs b { display: block; font-size: 13.5px; font-weight: 700; overflow-wrap: anywhere; }
+.legs small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 600; color: var(--soft); }
+.legs .as { color: var(--faint); font-weight: 500; }
+.legs .mv { color: var(--accent); }
+.legs .mv i { font-style: normal; color: var(--faint); }
+.legs .stuck b { color: var(--faint); }
+.legs .why { color: var(--red); }
+.foot { margin: 14px 2px 0; font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+.sbm { color: var(--red); white-space: nowrap; }
+.b9m, .bkm, .bwm { white-space: nowrap; }
+.b9r { color: var(--b9-red); } .b9g { color: var(--b9-green); }
+.bkm { font-family: "Roboto Condensed", "Arial Narrow", sans-serif; font-stretch: condensed; } .bkg { color: var(--bk-gold); }
+.bwm { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; } .bwp { color: var(--bw-lime); }
+.xbm { font-family: "Roboto Condensed", Roboto, "Arial Narrow", Arial, sans-serif; font-style: italic; white-space: nowrap; letter-spacing: -.01em; } .xbb { color: var(--xb-hi); }
+.tbm { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 900; white-space: nowrap; } .tbr { color: var(--tb-r); } .tbt { color: var(--tb-t); }
+.ppm { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; font-style: italic; font-weight: 900; white-space: nowrap; color: var(--pp-hi); }
+.wym { font-family: Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 900; letter-spacing: -.03em; white-space: nowrap; }
+.mpm { font-family: "Roboto Condensed", Roboto, "Arial Narrow", Arial, sans-serif; font-weight: 900; font-style: italic; white-space: nowrap; color: var(--mp-hi); }
+.btkm { font-family: Nunito, "Arial Rounded MT Bold", Roboto, Arial, sans-serif; font-weight: 900; white-space: nowrap; color: var(--btk-hi); }
+.spkm { font-weight: 800; letter-spacing: -.015em; white-space: nowrap; color: var(--spk-hi); }
