@@ -27,7 +27,7 @@ The production site is a single vanilla-JS file. This typed version was written 
 - **Converter:** same plan on all **11 bookmakers**, same merge of several codes into one, same pairing.
 - **Network half:** same result, same calls and same request bodies for a first-time booking, a refused leg dropped and re-booked, a basketball line moved by the bookmaker, a bookmaker that refuses every round, and a feed that will not load. The tests answer every call themselves, so no real code is ever booked.
 
-The port also found real bugs in production. Thirteen club aliases could never fire, because names are cleaned (punctuation, `FC`, `SV`) *before* the alias lookup and those keys were written uncleaned. Three were real misses: `FC Bayern München` scored 0.5 out of 2 against `Bayern Munich`, too low to pair the game across bookmakers. The fix is in production with a test that fails on any alias that can never match.
+The port also found real bugs in production. Thirteen club aliases could never fire, because names are cleaned (punctuation, `FC`, `SV`) *before* the alias lookup and those keys were written uncleaned. Fixing them changed how 8 of the 4,213 live names pair, among them `FC Bayern München` with `Bayern Munich` and `AZ Alkmaar` with `AZ`. The fix ships with a test that fails on any alias that can never match.
 
 The parity tests run against the production code when it sits next to this repo, and skip otherwise.
 
