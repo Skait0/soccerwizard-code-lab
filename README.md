@@ -44,7 +44,7 @@ npm install
 npm test          # 16 tests
 npm run typecheck
 npm run dev       # demo on http://localhost:5180
-npm run build     # static demo in dist-codelab/ (published on the gh-pages branch)
+npm run build     # static demo in dist-codelab/ (every push to main republishes it)
 ```
 
 The booking API is private. `book.ts` reads its address from `SW_UPSTREAM`; without it, nothing can be booked.
